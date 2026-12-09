@@ -1,0 +1,12 @@
+{
+  "name": "mini-projet-scrum-adhesions",
+  "version": "0.1.0",
+  "description": "Mini-projet Scrum FNGDP_813 : gestion des adhésions et des cotisations d'une association",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
