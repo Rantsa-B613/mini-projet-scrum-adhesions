@@ -91,6 +91,13 @@ class Registre {
     return aPaye ? 'À jour' : 'Non à jour';
   }
 
+  /** US6 – adhérents sans paiement pour l'année (nom et téléphone), triés par nom. */
+  adherentsARelancer(annee) {
+    return this.listerAdherents()
+      .filter((a) => this.statutCotisation(a.id, annee) === 'Non à jour')
+      .map(({ nom, telephone }) => ({ nom, telephone }));
+  }
+
   /** US2 – liste des adhérents triée par ordre alphabétique du nom. */
   listerAdherents() {
     return [...this.adherents].sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' }));
