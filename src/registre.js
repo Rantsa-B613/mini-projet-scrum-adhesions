@@ -12,6 +12,8 @@ function normaliserTelephone(telephone) {
   return String(telephone ?? '').replace(/\s+/g, '');
 }
 
+const MOYENS_DE_PAIEMENT = ['espèces', 'mobile money'];
+
 // Comparaison sans majuscules ni accents : « Hélène » == « helene ».
 function simplifier(texte) {
   return String(texte ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -49,6 +51,35 @@ class Registre {
     };
     this.adherents.push(adherent);
     return adherent;
+  }
+
+  /** Renvoie l'adhérent demandé ou lève une erreur s'il n'existe pas. */
+  trouverAdherent(idAdherent) {
+    const adherent = this.adherents.find((a) => a.id === idAdherent);
+    if (!adherent) {
+      throw new Error(`Adhérent inconnu : ${idAdherent}.`);
+    }
+    return adherent;
+  }
+
+  /** US3 – enregistre le paiement d'une cotisation (espèces ou mobile money). */
+  enregistrerPaiement(idAdherent, { montant, moyen }, date = new Date()) {
+    this.trouverAdherent(idAdherent);
+    if (montant !== this.montantCotisation) {
+      throw new Error(`Montant refusé : ${montant} Ar (la cotisation est de ${this.montantCotisation} Ar).`);
+    }
+    if (!MOYENS_DE_PAIEMENT.includes(moyen)) {
+      throw new Error(`Moyen de paiement inconnu : « ${moyen} » (acceptés : ${MOYENS_DE_PAIEMENT.join(', ')}).`);
+    }
+    const paiement = {
+      id: `P${String(this.paiements.length + 1).padStart(3, '0')}`,
+      idAdherent,
+      montant,
+      moyen,
+      date: dateISO(date),
+    };
+    this.paiements.push(paiement);
+    return paiement;
   }
 
   /** US2 – liste des adhérents triée par ordre alphabétique du nom. */
