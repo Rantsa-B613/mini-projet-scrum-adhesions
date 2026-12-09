@@ -12,6 +12,11 @@ function normaliserTelephone(telephone) {
   return String(telephone ?? '').replace(/\s+/g, '');
 }
 
+// Comparaison sans majuscules ni accents : « Hélène » == « helene ».
+function simplifier(texte) {
+  return String(texte ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
 function dateISO(date) {
   return date.toISOString().slice(0, 10);
 }
@@ -44,6 +49,17 @@ class Registre {
     };
     this.adherents.push(adherent);
     return adherent;
+  }
+
+  /** US2 – liste des adhérents triée par ordre alphabétique du nom. */
+  listerAdherents() {
+    return [...this.adherents].sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' }));
+  }
+
+  /** US2 – recherche par morceau de nom, sans tenir compte des majuscules ni des accents. */
+  rechercherAdherents(texte) {
+    const cherche = simplifier(texte);
+    return this.listerAdherents().filter((a) => simplifier(a.nom).includes(cherche));
   }
 }
 
