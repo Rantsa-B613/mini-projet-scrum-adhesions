@@ -101,6 +101,16 @@ class Registre {
     const cherche = simplifier(texte);
     return this.listerAdherents().filter((a) => simplifier(a.nom).includes(cherche));
   }
+
+  /** US5 – paiements d'un mois (du plus ancien au plus récent) et total encaissé. */
+  paiementsDuMois(annee, mois) {
+    const prefixe = `${annee}-${String(mois).padStart(2, '0')}-`;
+    const paiements = this.paiements
+      .filter((p) => p.date.startsWith(prefixe))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const total = paiements.reduce((somme, p) => somme + p.montant, 0);
+    return { paiements, total };
+  }
 }
 
 module.exports = { Registre };
