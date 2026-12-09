@@ -82,6 +82,15 @@ class Registre {
     return paiement;
   }
 
+  /** US4 – « À jour » si un paiement existe pour l'année demandée, « Non à jour » sinon. */
+  statutCotisation(idAdherent, annee) {
+    this.trouverAdherent(idAdherent);
+    const aPaye = this.paiements.some(
+      (p) => p.idAdherent === idAdherent && p.date.startsWith(`${annee}-`),
+    );
+    return aPaye ? 'À jour' : 'Non à jour';
+  }
+
   /** US2 – liste des adhérents triée par ordre alphabétique du nom. */
   listerAdherents() {
     return [...this.adherents].sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' }));
