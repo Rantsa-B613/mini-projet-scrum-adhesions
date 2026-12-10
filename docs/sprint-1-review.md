@@ -34,6 +34,6 @@ Statut 2026 (US4) :
 
 ## Retours et mise à jour du Product Backlog
 
-- Pas de partie prenante externe (rattrapage individuel) : la démonstration est consignée ici.
+- Pas de partie prenante externe (travail individuel) : la démonstration est consignée ici.
 - Sprint 2 : #5 US5 (paiements du mois et total) et #6 US6 (adhérents à relancer), soit 5 points ; sprint plus court que le premier.
 - Restent dans le Product Backlog : #7 à #10.
