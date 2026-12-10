@@ -9,8 +9,8 @@ Cette application lui permet d'inscrire les adhérents, d'encaisser les cotisati
 
 ## Contexte du projet
 
-- Travail **individuel**, réalisé en **rattrapage le 09/12/2026** (je n'avais pas suivi les séances de TP).
-- Les sprints sont donc très courts (quelques heures) : le cadre Scrum est respecté, la durée est réduite.
+- Travail **individuel**.
+- Sprints courts : le cadre Scrum est respecté, la durée est réduite.
 - Données **fictives** uniquement : aucun vrai nom ni numéro de téléphone.
 
 ## Scrum dans la forge (GitHub)
